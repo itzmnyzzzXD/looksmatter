@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Daywell">
+  <meta name="description" content="A calm daily routine for hydration, meals, hair care and small wellbeing habits.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <title>Daywell — your daily rhythm</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#090d12;--panel:#111821;--panel2:#151f2a;--line:rgba(255,255,255,.085);
+      --text:#f4f7f8;--muted:#94a2ad;--muted2:#687985;--lime:#c9f27a;--lime2:#a8d75d;
+      --blue:#8fd6e8;--peach:#f2b98d;--lav:#b9a8f5;--danger:#f28f91;
+      --radius:22px;--shadow:0 18px 48px rgba(0,0,0,.24)
+    }
+    *{box-sizing:border-box}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,rgba(120,153,117,.13),transparent 37%),radial-gradient(ellipse at -10% 45%,rgba(73,113,135,.12),transparent 34%),var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .shell{width:min(100%,760px);margin:0 auto;padding:env(safe-area-inset-top) 17px 24px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:17px 2px 19px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#d4f68e,#8ebd4f);display:grid;place-items:center;color:#18220d;box-shadow:0 6px 22px rgba(183,226,112,.15)}
+    .brand-mark svg{width:19px;height:19px}
+    .top-meta{text-align:right}.top-meta strong{display:block;font-size:12px;font-weight:700}.top-meta span{font-size:10px;color:var(--muted);letter-spacing:.04em}
+    .view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:800}
+    h1,h2,h3,p{margin-top:0}h1{font-size:30px;line-height:1.08;letter-spacing:-.055em;margin:8px 0 8px}h2{font-size:19px;letter-spacing:-.035em;margin:0}h3{font-size:14px;letter-spacing:-.02em;margin:0}
+    .sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+    .hero{position:relative;overflow:hidden;border-radius:27px;padding:22px;background:linear-gradient(135deg,rgba(31,45,47,.98),rgba(19,30,39,.97) 58%,rgba(22,35,43,.97));border:1px solid rgba(210,244,180,.12);box-shadow:var(--shadow);margin-bottom:14px}
+    .hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-52px;top:-80px;background:radial-gradient(circle,rgba(201,242,122,.2),rgba(201,242,122,0) 68%);pointer-events:none}
+    .hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}
+    .hero h1{max-width:320px}.hero .sub{max-width:390px}
+    .date-pill,.small-pill{border:1px solid rgba(255,255,255,.12);padding:7px 10px;border-radius:999px;font-size:10px;color:#c4d1d4;white-space:nowrap;background:rgba(255,255,255,.035)}
+    .wake-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:1}
+    .wake-info strong{display:block;font-size:15px;margin-bottom:4px}.wake-info span{font-size:11px;color:#a9b8b8}
+    .btn{border:0;border-radius:14px;padding:12px 15px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s;min-height:42px}
+    .btn:active{transform:scale(.97)}.btn-primary{background:var(--lime);color:#19220f;box-shadow:0 7px 18px rgba(201,242,122,.12)}.btn-secondary{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text)}.btn-quiet{background:transparent;border:1px solid var(--line);color:#cbd5d9}.btn-small{padding:8px 10px;min-height:34px;font-size:11px;border-radius:11px}
+    .wake-controls{display:flex;gap:7px;align-items:center}.wake-controls input{width:93px;padding:9px 8px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.14);border-radius:11px;color:white;font-size:12px;color-scheme:dark}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+    .stat{background:rgba(17,24,33,.86);border:1px solid var(--line);border-radius:19px;padding:15px;min-height:105px}
+    .stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.stat-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(201,242,122,.1);color:var(--lime)}.stat-icon svg{width:16px;height:16px}.stat:nth-child(2) .stat-icon{background:rgba(143,214,232,.1);color:var(--blue)}
+    .stat strong{font-size:22px;letter-spacing:-.05em}.stat span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 2px 11px}.section-head .sub{font-size:11px;text-align:right}
+    .panel{background:rgba(17,24,33,.88);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:12px;box-shadow:0 10px 35px rgba(0,0,0,.08)}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+    .timeline{display:flex;flex-direction:column;gap:0}.timeline-item{display:grid;grid-template-columns:53px 19px 1fr;gap:9px;min-height:65px;position:relative}.timeline-item:not(:last-child):after{content:"";position:absolute;left:61px;top:23px;bottom:-1px;width:1px;background:rgba(255,255,255,.10)}
+    .time{font-size:11px;color:#a5b2b8;padding-top:4px;font-variant-numeric:tabular-nums}.time.muted{color:var(--muted2)}
+    .dot{width:19px;height:19px;border:1px solid rgba(201,242,122,.35);border-radius:50%;display:grid;place-items:center;background:rgba(201,242,122,.08);color:var(--lime);z-index:1}.dot svg{width:10px;height:10px}.timeline-item.done .dot{background:var(--lime);color:#17210f;border-color:var(--lime)}.timeline-item.done .task-title{text-decoration:line-through;color:#85918d}
+    .task-content{padding:1px 0 17px}.task-title{font-size:12px;font-weight:750;margin-bottom:4px}.task-desc{font-size:10px;color:var(--muted);line-height:1.45}.task-right{display:flex;gap:6px;align-items:center}.task-check{width:25px;height:25px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:transparent;display:grid;place-items:center;flex-shrink:0}.task-check svg{width:13px;height:13px}.timeline-item.done .task-check{background:rgba(201,242,122,.14);border-color:rgba(201,242,122,.35);color:var(--lime)}
+    .habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.045)}.habit .habit-icon{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;background:rgba(255,255,255,.055);color:#d4dce0}.habit-icon svg{width:16px;height:16px}.habit-copy{flex:1;min-width:0}.habit-copy strong{font-size:11px;display:block;margin-bottom:3px}.habit-copy span{font-size:10px;color:var(--muted)}.habit input{appearance:none;width:21px;height:21px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:transparent;display:grid;place-items:center;flex-shrink:0}.habit input:checked{background:var(--lime);border-color:var(--lime)}.habit input:checked:after{content:"✓";font-weight:900;color:#18220f;font-size:13px}.habit.complete .habit-copy strong{text-decoration:line-through;color:#77858a}
+    .note-card{padding:15px;border-radius:18px;background:linear-gradient(135deg,rgba(143,214,232,.09),rgba(185,168,245,.07));border:1px solid rgba(143,214,232,.12);display:flex;gap:12px;align-items:flex-start;margin:14px 0}.note-icon{color:var(--blue);margin-top:2px}.note-icon svg{width:18px;height:18px}.note-card p{margin:0;font-size:11px;color:#bccbd0;line-height:1.55}.note-card strong{color:#edf6f6}
+    .page-intro{padding:7px 2px 16px}.page-intro h1{font-size:28px}.page-intro .sub{max-width:460px}
+    .ingredient-groups{display:grid;gap:14px}.ingredient-group h3{font-size:11px;color:#a7b4ba;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);padding:8px 11px;border-radius:999px;font-size:11px;color:#c4cfd3;display:inline-flex;align-items:center;gap:6px}.chip.selected{background:rgba(201,242,122,.12);border-color:rgba(201,242,122,.42);color:#e2f7c0}.chip.selected:before{content:"✓";font-size:10px;color:var(--lime);font-weight:900}
+    .custom-row{display:flex;gap:8px;margin-top:15px}.field{min-width:0;flex:1;background:#0b1118;border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);outline:none;font-size:12px}.field:focus{border-color:rgba(201,242,122,.45)}.field::placeholder{color:#62727c}select.field{color-scheme:dark}
+    .recipe-grid{display:grid;gap:10px}.recipe{border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(135deg,rgba(24,34,43,.96),rgba(15,23,31,.96));display:flex;gap:12px;align-items:center}.recipe-art{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(201,242,122,.10);flex-shrink:0}.recipe:nth-child(2n) .recipe-art{background:rgba(242,185,141,.1)}.recipe:nth-child(3n) .recipe-art{background:rgba(143,214,232,.1)}.recipe-copy{flex:1;min-width:0}.recipe-copy h3{font-size:13px;margin-bottom:4px}.recipe-copy p{font-size:10px;color:var(--muted);margin:0 0 7px;line-height:1.45}.recipe-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:9px;color:#aab8bd}.recipe-meta span{display:inline-flex;align-items:center;gap:4px}.recipe .btn{flex-shrink:0}
+    .empty-state{text-align:center;padding:25px 15px;border:1px dashed rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.02)}.empty-state .empty-icon{font-size:27px;margin-bottom:9px}.empty-state h3{margin-bottom:6px}.empty-state p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+    .hair-selects{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field-label{display:block;font-size:10px;color:var(--muted);margin:0 0 6px 2px}.hair-step{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}.hair-step:last-child{border-bottom:0;padding-bottom:0}.step-num{width:25px;height:25px;border-radius:9px;background:rgba(201,242,122,.10);color:var(--lime);display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0}.hair-step strong{font-size:11px;display:block;margin-bottom:3px}.hair-step p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+    .day-selector{display:flex;gap:7px;flex-wrap:wrap}.day-toggle{padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:10px;color:#bdc8cc}.day-toggle.on{border-color:rgba(201,242,122,.4);background:rgba(201,242,122,.1);color:#e0f4be}
+    .settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}.settings-row:last-child{border-bottom:0}.settings-row strong{display:block;font-size:11px;margin-bottom:3px}.settings-row span{display:block;font-size:10px;color:var(--muted);line-height:1.4}.switch{appearance:none;width:39px;height:23px;border-radius:20px;background:#34414c;position:relative;transition:background .2s;flex-shrink:0}.switch:before{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#dfe6e8;transition:transform .2s}.switch:checked{background:#9ac85b}.switch:checked:before{transform:translateX(16px);background:#17220e}
+    .permission-box{padding:13px;border-radius:15px;background:rgba(143,214,232,.06);border:1px solid rgba(143,214,232,.13);margin-top:12px}.permission-box p{font-size:10px;color:#aebdc4;line-height:1.5;margin:0 0 10px}.status-line{display:flex;align-items:center;gap:7px;font-size:10px;color:#b8c8ce;margin-bottom:10px}.status-dot{width:7px;height:7px;border-radius:50%;background:#dda66c}.status-dot.ok{background:#a8dc70}
+    .bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 15px calc(9px + env(safe-area-inset-bottom));background:rgba(8,12,17,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.08)}.nav-inner{width:min(100%,520px);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-btn{border:0;background:transparent;color:#71808a;padding:8px 4px 6px;border-radius:13px;display:grid;justify-items:center;gap:5px;font-size:9px;font-weight:700}.nav-btn svg{width:19px;height:19px;stroke-width:1.8}.nav-btn.active{color:var(--lime);background:rgba(201,242,122,.075)}
+    .modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:14px}.modal-backdrop.open{display:flex}.modal{width:min(100%,560px);max-height:86vh;overflow:auto;background:#111a23;border:1px solid rgba(255,255,255,.12);border-radius:25px 25px 18px 18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:slideup .2s ease}@keyframes slideup{from{transform:translateY(22px);opacity:.4}to{transform:none;opacity:1}}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-close{border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dce5e8;width:31px;height:31px;border-radius:10px;font-size:18px}.modal h2{font-size:21px;margin-bottom:6px}.modal p{font-size:11px;color:var(--muted);line-height:1.55}.modal h3{margin:16px 0 8px}.modal ul,.modal ol{padding-left:19px;color:#c7d2d5;font-size:11px;line-height:1.8}.toast{position:fixed;z-index:60;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,15px);padding:11px 15px;border-radius:13px;background:#e1f6bf;color:#19230f;font-size:11px;font-weight:800;box-shadow:0 10px 32px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .footer-note{text-align:center;font-size:9px;color:#64737e;line-height:1.5;padding:10px 14px 25px}
+    @media(min-width:650px){.shell{padding-left:24px;padding-right:24px}.hero{padding:27px}.hero h1{font-size:35px}.recipe-grid{grid-template-columns:1fr 1fr}.recipe{align-items:flex-start}.recipe .btn{align-self:center}.bottom-nav{bottom:16px;left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100% - 30px));border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 14px 45px rgba(0,0,0,.45)}}
+    @media(max-width:390px){.shell{padding-left:13px;padding-right:13px}.hero{padding:18px}.hero h1{font-size:27px}.wake-panel{align-items:flex-start;flex-direction:column}.wake-controls{width:100%}.wake-controls input{flex:1}.recipe{gap:9px;padding:11px}.recipe-art{width:49px;height:49px}.recipe .btn{padding:8px}.hair-selects{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3.5-7-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div>daywell</div>
+      <div class="top-meta"><strong id="todayDate">Today</strong><span>ERBIL · BAGHDAD TIME (UTC+3)</span></div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-today" aria-label="Today">
+        <div class="hero">
+          <div class="hero-head"><div><div class="eyebrow" id="greeting">YOUR DAILY RHYTHM</div><h1 id="welcomeTitle">A calmer day starts here.</h1><p class="sub">Small, repeatable habits for water, food, rest and feeling put together.</p></div><div class="date-pill" id="datePill">TODAY</div></div>
+          <div class="wake-panel">
+            <div class="wake-info"><strong id="wakeLabel">When did you wake up?</strong><span id="wakeSub">Set it once each morning to build your timeline.</span></div>
+            <div class="wake-controls"><input id="wakeInput" type="time" aria-label="Wake-up time"><button class="btn btn-primary" id="wakeNowBtn">I’m awake</button></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="stat"><div class="stat-top"><div class="eyebrow">TODAY'S CHECKLIST</div><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></div></div><strong id="progressCount">0/7</strong><span>small habits completed</span></div>
+          <div class="stat"><div class="stat-top"><div class="eyebrow">YOUR WAKE-UP</div><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div><strong id="wakeStat">—</strong><span id="wakeStatSub">not set for today</span></div>
+        </div>
+
+        <div class="section-head"><div><div class="eyebrow">YOUR PLAN</div><h2>Today's rhythm</h2></div><span class="sub" id="planHint">Set your wake-up time first</span></div>
+        <div class="panel"><div class="panel-head"><h3>Time-based reminders</h3><span class="small-pill">BAGHDAD TIME</span></div><div class="timeline" id="timeline"></div></div>
+
+        <div class="section-head"><div><div class="eyebrow">THE LITTLE THINGS</div><h2>Daily check-in</h2></div><span class="sub">No streak pressure</span></div>
+        <div class="panel"><div class="habit-list" id="habitList"></div></div>
+
+        <div class="note-card"><div class="note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M16 3h5v5"/></svg></div><p><strong>A gentle reminder:</strong> you do not need to hit perfect numbers. Drink regularly and follow your thirst, eat enough through the day, and take breaks when you need them.</p></div>
+        <div class="footer-note">Daywell is a personal routine helper, not a medical tool. Your body develops at its own pace; no food, drink or hair routine can control when puberty starts.</div>
+      </section>
+
+      <section class="view" id="view-food" aria-label="Food and recipes">
+        <div class="page-intro"><div class="eyebrow">YOUR KITCHEN, TODAY</div><h1>What do we have?</h1><p class="sub">Choose what is in the kitchen right now. Your list can change every day, and recipes update from the ingredients you select.</p></div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Today's ingredients</h3><p class="sub" style="font-size:10px;margin-top:4px">Tap everything you have available.</p></div><button class="btn btn-quiet btn-small" id="clearPantryBtn">Clear all</button></div>
+          <div class="ingredient-groups" id="ingredientGroups"></div>
+          <form class="custom-row" id="customIngredientForm"><input class="field" id="customIngredient" maxlength="30" placeholder="Add something else…" aria-label="Custom ingredient"><button class="btn btn-secondary" type="submit">Add</button></form>
+          <div class="chips" id="customChips" style="margin-top:10px"></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">MADE FROM YOUR LIST</div><h2>Recipe ideas</h2></div><span class="sub" id="recipeCount">0 matches</span></div>
+        <div class="recipe-grid" id="recipeResults"></div>
+        <div class="note-card"><div class="note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5"/></svg></div><p><strong>A balanced plate can be simple:</strong> include a filling food, a protein source, and fruit or vegetables when available. Calcium-rich foods can also support bone health. You do not need special “puberty foods” or supplements.</p></div>
+        <div class="footer-note">Cooking note: ask an adult to help with knives, hot pans and the stove. Only select foods you can safely eat and know you tolerate.</div>
+      </section>
+
+      <section class="view" id="view-hair" aria-label="Hair care">
+        <div class="page-intro"><div class="eyebrow">A SIMPLE ROUTINE</div><h1>Hair care, made easier.</h1><p class="sub">A gentle routine based on your hair texture and scalp. Change these settings whenever your hair needs something different.</p></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Your hair profile</h3><span class="small-pill">EDIT ANYTIME</span></div>
+          <div class="hair-selects">
+            <label><span class="field-label">Hair texture</span><select class="field" id="hairTexture"><option value="straight">Straight</option><option value="wavy">Wavy</option><option value="curly">Curly</option><option value="coily">Coily / tightly curled</option></select></label>
+            <label><span class="field-label">Scalp feel</span><select class="field" id="scalpType"><option value="normal">Balanced / normal</option><option value="oily">Gets oily quickly</option><option value="dry">Often feels dry</option><option value="sensitive">Sensitive / easily irritated</option></select></label>
+          </div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">YOUR EVERYDAY PLAN</div><h2>Routine for your hair</h2></div><span class="sub">Gentle > complicated</span></div>
+        <div class="panel"><div id="hairRoutine"></div></div>
+        <div class="section-head"><div><div class="eyebrow">WEEKLY RHYTHM</div><h2>Choose your wash days</h2></div></div>
+        <div class="panel"><p class="sub" style="font-size:11px;margin-bottom:12px">Select the days that usually work for you. This is a reminder preference, not a rule; wash when your scalp and hair need it.</p><div class="day-selector" id="washDays"></div><div style="margin-top:13px;display:flex;justify-content:flex-end"><button class="btn btn-secondary btn-small" id="saveHairBtn">Save hair routine</button></div></div>
+        <div class="note-card"><div class="note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><p><strong>Keep it kind to your scalp:</strong> avoid very tight hairstyles, harsh scrubbing and frequent high heat. If you notice persistent itching, pain, irritation or unusual hair shedding, tell a trusted adult and ask a healthcare professional.</p></div>
+      </section>
+
+      <section class="view" id="view-settings" aria-label="Settings">
+        <div class="page-intro"><div class="eyebrow">MAKE IT YOURS</div><h1>Your preferences.</h1><p class="sub">Set how Daywell should remind you. Your information stays in this browser on this device.</p></div>
+        <div class="panel"><div class="panel-head"><h3>Reminder preferences</h3><span class="small-pill">LOCAL TIME</span></div>
+          <div class="settings-row"><div><strong>Water break reminders</strong><span>Gentle prompts throughout your waking day.</span></div><input class="switch" type="checkbox" id="waterToggle" checked aria-label="Water reminders"></div>
+          <div class="settings-row"><div><strong>Meal reminders</strong><span>Breakfast, lunch, a snack and dinner prompts.</span></div><input class="switch" type="checkbox" id="mealToggle" checked aria-label="Meal reminders"></div>
+          <div class="settings-row"><div><strong>Wind-down reminder</strong><span>A nudge to slow down before bed.</span></div><input class="switch" type="checkbox" id="windToggle" checked aria-label="Wind-down reminder"></div>
+          <div class="settings-row"><div><strong>Water reminder spacing</strong><span>Choose how often a prompt appears.</span></div><select class="field" id="waterInterval" style="width:100px;flex:0 0 100px"><option value="2">2 hours</option><option value="2.5" selected>2.5 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></div>
+          <div class="permission-box"><div class="status-line"><span class="status-dot" id="notifDot"></span><strong id="notifStatus">Notifications not enabled</strong></div><p id="notifHelp">Allow notifications to receive prompts while Daywell is open. On iPhone or iPad, add this site to your Home Screen first, then enable notifications from there.</p><button class="btn btn-primary btn-small" id="enableNotifications">Enable notifications</button> <button class="btn btn-secondary btn-small" id="testNotification">Send test</button></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Food preferences</h3><span class="small-pill">OPTIONAL</span></div><p class="sub" style="font-size:10px;margin-bottom:10px">Add ingredients you want the recipe finder to leave out.</p><form class="custom-row" id="avoidForm"><input class="field" id="avoidInput" maxlength="30" placeholder="Ingredient to avoid…"><button class="btn btn-secondary" type="submit">Add</button></form><div class="chips" id="avoidChips" style="margin-top:10px"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Your data</h3><span class="small-pill">ON THIS DEVICE</span></div><p class="sub" style="font-size:10px;margin-bottom:12px">Your wake-up time, checklist, pantry and hair settings are saved in this browser. They are not sent to a server.</p><button class="btn btn-quiet btn-small" id="resetTodayBtn">Reset today's checklist and pantry</button></div>
+        <div class="note-card"><div class="note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><p><strong>About reminders on iOS:</strong> a browser timer cannot guarantee delivery after iOS closes or suspends the app. This version schedules prompts while it is running; reliable closed-app push reminders need a push server.</p></div>
+        <div class="footer-note">Daywell v1.0 · Baghdad time zone · Built for gentle routines, not strict rules.</div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main navigation"><div class="nav-inner">
+    <button class="nav-btn active" data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-7h6v7"/></svg><span>Today</span></button>
+    <button class="nav-btn" data-view="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v7a4 4 0 0 0 8 0V3M7 3v18M17 3v18M17 3c3 2 4 5 4 8h-4"/></svg><span>Food</span></button>
+    <button class="nav-btn" data-view="hair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-4 1-5 6-3 9-1 4 2 7 6 7 5 0 8-4 8-9 0-4-3-7-7-7-1 0-3 0-4 1Z"/><path d="M8 7c1 2 0 4-1 6M13 5c-1 3 1 5 3 6M9 15c2 1 4 1 6 0"/></svg><span>Hair</span></button>
+    <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg><span>Settings</span></button>
+  </div></nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-top"><span class="eyebrow">RECIPE DETAILS</span><button class="modal-close" id="closeModal" aria-label="Close">×</button></div><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const TZ = 'Asia/Baghdad';
+  const STORE = 'daywell-v1';
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const groups = [
+    {name:'Protein & dairy',items:['Eggs','Chicken','Chickpeas','Lentils','Beans','Tuna','Yogurt','Cheese','Walnuts']},
+    {name:'Grains & filling foods',items:['Rice','Pasta','Bread','Oats','Flour','Potato']},
+    {name:'Fruit & vegetables',items:['Tomato','Cucumber','Onion','Carrot','Spinach','Bell pepper','Banana','Apple','Dates','Orange']},
+    {name:'Extras',items:['Olive oil','Tahini','Peanut butter','Honey','Cocoa','Milk','Lemon','Cinnamon']}
+  ];
+  const recipes = [
+    {id:'egg-tomato',name:'Tomato & egg skillet',icon:'🍳',minutes:12,category:'Breakfast / lunch',core:['Eggs','Tomato'],optional:['Onion','Olive oil','Bread','Bell pepper'],benefit:'Protein from eggs, plus vegetables if you add them.',items:['2 eggs','1 tomato','A little olive oil','Optional: onion, bell pepper or bread'],steps:['Chop the tomato and any optional vegetables.','Warm a little olive oil in a pan; soften the vegetables.','Add the eggs and stir gently until fully cooked.','Serve with bread if you have it.'],tip:'Cook the eggs until set. Add black pepper or dried herbs if available.'},
+    {id:'banana-oats',name:'Banana oat pancakes',icon:'🥞',minutes:15,category:'Breakfast',core:['Banana','Oats','Eggs'],optional:['Cinnamon','Honey','Peanut butter'],benefit:'Oats add fibre; egg adds protein. Fruit makes it naturally sweet.',items:['1 ripe banana','1 egg','½ cup oats','Optional: cinnamon or a little honey'],steps:['Mash the banana in a bowl.','Mix in the egg and oats; rest for 3 minutes.','Spoon small pancakes into a lightly oiled pan.','Cook on low-medium heat until set, then flip and finish cooking.'],tip:'If the mixture feels too thick, add a small splash of water. Ask an adult to help with the hot pan.'},
+    {id:'lentil-soup',name:'Easy lentil soup',icon:'🥣',minutes:30,category:'Lunch / dinner',core:['Lentils','Onion'],optional:['Carrot','Tomato','Olive oil','Cumin','Bread'],benefit:'Lentils provide plant protein and fibre.',items:['½ cup lentils','½ onion','1 carrot or tomato if available','Water and a little olive oil'],steps:['Rinse the lentils.','Add lentils, chopped onion and optional vegetables to a pot with water.','Simmer until the lentils are soft, adding water as needed.','Season with salt and cumin if available.'],tip:'An adult should handle the stove and hot pot. Serve with bread if you like.'},
+    {id:'chickpea-bowl',name:'Chickpea crunch bowl',icon:'🥗',minutes:10,category:'Lunch',core:['Chickpeas','Cucumber'],optional:['Tomato','Lemon','Olive oil','Yogurt','Tahini','Bread'],benefit:'Chickpeas add fibre and plant protein; cucumber and tomato add freshness.',items:['½–1 cup cooked chickpeas','½ cucumber','1 tomato if available','Lemon and olive oil or tahini'],steps:['Rinse and drain the cooked chickpeas.','Chop the cucumber and tomato.','Mix everything with lemon and a little olive oil or tahini.','Serve as a bowl or with bread.'],tip:'Use canned or already-cooked chickpeas; dried chickpeas need soaking and thorough cooking.'},
+    {id:'potato-egg',name:'Potato & egg pan',icon:'🥔',minutes:22,category:'Lunch / dinner',core:['Potato','Eggs'],optional:['Onion','Olive oil','Tomato'],benefit:'A filling mix of carbohydrates and protein.',items:['1 medium potato','1–2 eggs','A little olive oil','Optional: onion or tomato'],steps:['An adult can help peel and chop the potato into small cubes.','Cook the potato in a covered pan with a little oil and a splash of water until tender.','Add onion if using, then add the eggs.','Cook until the eggs are fully set.'],tip:'Small potato pieces cook more evenly. Make sure the potato is soft before serving.'},
+    {id:'chicken-rice',name:'Chicken & rice bowl',icon:'🍚',minutes:30,category:'Lunch / dinner',core:['Chicken','Rice'],optional:['Carrot','Onion','Yogurt','Cucumber','Olive oil'],benefit:'Chicken supplies protein; rice gives energy. Add vegetables for variety.',items:['A small portion of chicken','½ cup rice','Optional carrot or onion','Water and a little olive oil'],steps:['An adult should prepare and cook the chicken fully, with no pink remaining.','Rinse the rice and cook it in water until soft.','Cook the chicken with optional vegetables in a separate pan.','Serve together; keep raw chicken and its utensils separate from ready-to-eat foods.'],tip:'Food safety matters: wash hands and surfaces after handling raw chicken.'},
+    {id:'yogurt-fruit',name:'Yogurt, fruit & walnut bowl',icon:'🍌',minutes:5,category:'Snack / breakfast',core:['Yogurt','Banana'],optional:['Apple','Dates','Walnuts','Honey','Oats'],benefit:'Yogurt provides calcium and protein; fruit and nuts add variety.',items:['A bowl of plain yogurt','1 banana or apple','A few chopped walnuts or dates','Optional: oats or a little honey'],steps:['Add yogurt to a bowl.','Slice the fruit and add it on top.','Add chopped walnuts, dates or oats if you have them.','Add a little honey only if you want extra sweetness.'],tip:'Use plain yogurt and add the sweetness you prefer.'},
+    {id:'cheese-sandwich',name:'Cheese & cucumber sandwich',icon:'🥪',minutes:5,category:'Quick meal',core:['Bread','Cheese','Cucumber'],optional:['Tomato','Olive oil'],benefit:'A quick combination of grain, protein and fresh vegetables.',items:['Bread','Cheese','Cucumber','Optional tomato'],steps:['Slice the cucumber and tomato.','Add cheese and vegetables to the bread.','Add a little olive oil or herbs if you enjoy them.'],tip:'Pair with a piece of fruit if one is available.'},
+    {id:'tomato-pasta',name:'Simple tomato pasta',icon:'🍝',minutes:20,category:'Lunch / dinner',core:['Pasta','Tomato'],optional:['Onion','Cheese','Olive oil','Spinach'],benefit:'Pasta is an energy source; tomato and spinach add vegetables.',items:['1 portion pasta','1–2 tomatoes','A little olive oil','Optional onion, spinach or cheese'],steps:['Cook pasta in water according to the packet; ask an adult for help.','Chop tomatoes and optional onion.','Soften the vegetables in a pan with a little olive oil.','Mix with the drained pasta and add cheese or spinach if you have them.'],tip:'Keep a little pasta water to loosen the sauce if needed.'},
+    {id:'date-walnut',name:'Dates & walnut snack',icon:'🌰',minutes:3,category:'Snack',core:['Dates','Walnuts'],optional:['Yogurt','Banana'],benefit:'A quick snack with fibre and fats from nuts.',items:['2–3 dates','A small handful of walnuts','Optional yogurt or banana'],steps:['Check dates for pits and remove them.','Chop walnuts if needed.','Serve together, with yogurt or fruit if you like.'],tip:'Nuts are a common allergen; only eat them if you know they are safe for you.'},
+    {id:'apple-oats',name:'Warm apple oats',icon:'🍎',minutes:10,category:'Breakfast / snack',core:['Oats','Apple'],optional:['Milk','Water','Cinnamon','Honey','Walnuts'],benefit:'Oats and apple provide fibre; use milk or water depending on what you prefer.',items:['½ cup oats','1 apple','Water or milk','Optional cinnamon, walnuts or honey'],steps:['Chop the apple into small pieces.','Simmer oats with water or milk until soft.','Stir in the apple and cook until warmed through.','Add cinnamon or walnuts if available.'],tip:'Let it cool a little before eating.'},
+    {id:'tahini-chickpea',name:'Lemon tahini chickpeas',icon:'🍋',minutes:8,category:'Snack / lunch',core:['Chickpeas','Tahini','Lemon'],optional:['Cucumber','Bread','Tomato','Olive oil'],benefit:'Chickpeas provide fibre and plant protein; tahini adds flavour and fats.',items:['½ cup cooked chickpeas','1 spoon tahini','A squeeze of lemon','A little water'],steps:['Mash some of the cooked chickpeas with a fork.','Mix tahini, lemon and a little water until creamy.','Stir the sauce through the chickpeas.','Serve with cucumber, tomato or bread if available.'],tip:'This version does not need garlic.'}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const baghdadParts = (date = new Date()) => {
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+    const out={}; parts.forEach(p=>{if(p.type!=='literal')out[p.type]=p.value});
+    return `${out.year}-${out.month}-${out.day}`;
+  };
+  const baghdadTime = (date = new Date()) => new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
+  const prettyDate = (date = new Date()) => new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'}).format(date);
+  const readDefault = () => ({version:1,settings:{hairTexture:'wavy',scalpType:'normal',washDays:[1,4],water:true,meals:true,winddown:true,interval:2.5,avoid:[]},day:{date:baghdadParts(),wakeAt:null,wakeTime:'',pantry:[],custom:[],done:{}}});
+  let state;
+  try { state=JSON.parse(localStorage.getItem(STORE)) || readDefault(); } catch { state=readDefault(); }
+  if(!state.settings)state.settings=readDefault().settings;
+  if(!state.day)state.day=readDefault().day;
+  if(state.day.date!==baghdadParts()) state.day={date:baghdadParts(),wakeAt:null,wakeTime:'',pantry:[],custom:[],done:{}};
+  Object.assign(state.settings, {water:state.settings.water!==false,meals:state.settings.meals!==false,winddown:state.settings.winddown!==false,interval:Number(state.settings.interval)||2.5,avoid:Array.isArray(state.settings.avoid)?state.settings.avoid:[],washDays:Array.isArray(state.settings.washDays)?state.settings.washDays:[1,4]});
+  const save = () => { try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){toast('Could not save in this browser.');} };
+  let currentView='today', timers=[], swRegistration=null, toastTimer=null;
+  function toast(message){const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2500);}
+  function safeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function iconCheck(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';}
+  function switchView(name){currentView=name;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='settings')renderSettings();if(name==='hair')renderHair();if(name==='food')renderFood();}
+  document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+
+  function getPlan(){
+    if(!state.day.wakeAt)return [];
+    const start=Number(state.day.wakeAt); if(!Number.isFinite(start))return [];
+    const out=[];
+    if(state.settings.meals){out.push({id:'breakfast',type:'meal',offset:40,title:'Breakfast',desc:'Have something satisfying to start your day.',emoji:'🍳'});out.push({id:'lunch',type:'meal',offset:270,title:'Lunch',desc:'A filling meal with a protein food and something colourful.',emoji:'🥗'});out.push({id:'snack',type:'meal',offset:430,title:'Snack break',desc:'A snack is useful when you feel hungry between meals.',emoji:'🍌'});out.push({id:'dinner',type:'meal',offset:600,title:'Dinner',desc:'Eat a meal that leaves you comfortably satisfied.',emoji:'🍚'});}
+    if(state.settings.water){const step=Number(state.settings.interval)*60;for(let i=1;i<=4;i++){const offset=Math.round(90+(i-1)*step);if(offset<690)out.push({id:`water-${i}`,type:'water',offset,title:'Water break',desc:'Have a drink if you are thirsty; no need to force a large amount.',emoji:'💧'});}}
+    if(state.settings.winddown)out.push({id:'winddown',type:'winddown',offset:750,title:'Start winding down',desc:'Dim screens, get ready for bed and give yourself time to relax.',emoji:'🌙'});
+    return out.map(x=>({...x,at:start+x.offset*60000})).sort((a,b)=>a.at-b.at);
+  }
+  function formatTime(ms){return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms));}
+  function isNextDay(ms){return baghdadParts(new Date(ms))!==state.day.date;}
+  const habits=[
+    {id:'water-habit',icon:'drop',title:'Drink regularly',desc:'Keep water nearby and follow your thirst.'},
+    {id:'balanced-meal',icon:'meal',title:'Eat regular meals',desc:'Give yourself enough food and a mix of foods.'},
+    {id:'fruit-veg',icon:'leaf',title:'Add a fruit or vegetable',desc:'Any variety counts; fresh, frozen or cooked.'},
+    {id:'move-break',icon:'move',title:'Take a movement break',desc:'A walk, stretch or activity you enjoy.'},
+    {id:'hair-care',icon:'hair',title:'Be gentle with your hair',desc:'Detangle carefully and avoid tight pulling.'},
+    {id:'screen-break',icon:'eye',title:'Give your eyes a break',desc:'Look away from screens regularly.'},
+    {id:'sleep-wind',icon:'moon',title:'Make time to rest',desc:'Try a calm wind-down before sleep.'}
+  ];
+  const habitSvg={drop:'<path d="M12 3c-2.5 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3.5-7-6-11Z"/>',meal:'<path d="M4 4v7a3 3 0 0 0 6 0V4M7 4v16M17 4v16M17 4c2 2 3 4 3 7h-3"/>',leaf:'<path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/>',move:'<circle cx="12" cy="5" r="2"/><path d="m9 22 2-7-3-3-3 3M15 22l-1-6 3-3 3 2M8 9l4 2 4-2"/>',hair:'<path d="M8 4c-4 1-5 6-3 9-1 4 2 7 6 7 5 0 8-4 8-9 0-4-3-7-7-7-1 0-3 0-4 1Z"/><path d="M8 7c1 2 0 4-1 6M13 5c-1 3 1 5 3 6"/>',eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',moon:'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>'};
+  function renderToday(){
+    const now=new Date();const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hourCycle:'h23'}).format(now));
+    $('todayDate').textContent=prettyDate(now);$('datePill').textContent=prettyDate(now).toUpperCase();$('greeting').textContent=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
+    $('welcomeTitle').textContent=hour<12?'Make room for a good day.':hour<18?'Keep your day feeling balanced.':'Let the day slow down.';
+    $('wakeInput').value=state.day.wakeTime||baghdadTime(now);
+    if(state.day.wakeAt){$('wakeLabel').textContent=`You woke up at ${formatTime(Number(state.day.wakeAt))}`;$('wakeSub').textContent='Your routine is planned from this time.';$('wakeStat').textContent=formatTime(Number(state.day.wakeAt));$('wakeStatSub').textContent='saved for today';$('wakeNowBtn').textContent='Update';}
+    else{$('wakeLabel').textContent='When did you wake up?';$('wakeSub').textContent='Set it once each morning to build your timeline.';$('wakeStat').textContent='—';$('wakeStatSub').textContent='not set for today';$('wakeNowBtn').textContent='I’m awake';}
+    const plan=getPlan();const complete=habits.filter(h=>state.day.done[h.id]).length;$('progressCount').textContent=`${complete}/${habits.length}`;
+    $('planHint').textContent=plan.length?'Based on your wake-up time':'Set your wake-up time first';
+    const timeline=$('timeline');
+    if(!plan.length){timeline.innerHTML='<div class="empty-state"><div class="empty-icon">⏰</div><h3>Start with your wake-up time</h3><p>Tap “I’m awake” or set the time above. Daywell will build a flexible schedule from it.</p></div>';}
+    else{timeline.innerHTML=plan.map(item=>{const done=!!state.day.done[item.id];const next=isNextDay(item.at);return `<div class="timeline-item ${done?'done':''}"><div class="time ${done?'muted':''}">${formatTime(item.at)}${next?' +1':''}</div><div class="dot">${item.emoji}</div><div class="task-content"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div><div class="task-title">${safeText(item.title)}</div><div class="task-desc">${safeText(item.desc)}</div></div><button class="task-check" data-task="${item.id}" aria-label="Mark ${safeText(item.title)} ${done?'not done':'done'}">${iconCheck()}</button></div></div></div>`;}).join('');}
+    $('habitList').innerHTML=habits.map(h=>{const done=!!state.day.done[h.id];return `<label class="habit ${done?'complete':''}"><span class="habit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${habitSvg[h.icon]}</svg></span><span class="habit-copy"><strong>${h.title}</strong><span>${h.desc}</span></span><input type="checkbox" data-habit="${h.id}" ${done?'checked':''} aria-label="${h.title}"></label>`;}).join('');
+  }
+  $('wakeNowBtn').addEventListener('click',()=>{state.day.wakeAt=Date.now();state.day.wakeTime=baghdadTime();save();renderToday();scheduleNotifications();toast('Wake-up time saved. Your day plan is ready.');});
+  $('wakeInput').addEventListener('change',e=>{const value=e.target.value;if(!value)return;const [hh,mm]=value.split(':').map(Number);const date=state.day.date;const ms=Date.parse(`${date}T${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:00+03:00`);if(!Number.isFinite(ms)){toast('Could not read that time.');return;}state.day.wakeAt=ms;state.day.wakeTime=value;save();renderToday();scheduleNotifications();toast('Wake-up time updated.');});
+  $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;const id=b.dataset.task;state.day.done[id]=!state.day.done[id];save();renderToday();scheduleNotifications();});
+  $('habitList').addEventListener('change',e=>{const c=e.target.closest('[data-habit]');if(!c)return;state.day.done[c.dataset.habit]=c.checked;save();renderToday();});
+
+  function renderFood(){
+    $('ingredientGroups').innerHTML=groups.map(g=>`<div class="ingredient-group"><h3>${g.name}</h3><div class="chips">${g.items.map(item=>`<button type="button" class="chip ${state.day.pantry.includes(item)?'selected':''}" data-ingredient="${safeText(item)}">${item}</button>`).join('')}</div></div>`).join('');
+    $('customChips').innerHTML=state.day.custom.map(item=>`<button class="chip selected" data-custom-remove="${safeText(item)}" title="Remove ${safeText(item)}">${safeText(item)} ×</button>`).join('');
+    const available=[...new Set([...state.day.pantry,...state.day.custom])];
+    const avoid=state.settings.avoid.map(x=>x.toLowerCase());
+    const matches=recipes.filter(r=>![...r.core,...r.optional].some(x=>avoid.includes(x.toLowerCase())) && (r.core.filter(x=>available.some(a=>a.toLowerCase()===x.toLowerCase())).length>=2)).map(r=>({...r,matched:r.core.filter(x=>available.some(a=>a.toLowerCase()===x.toLowerCase())).length})).sort((a,b)=>b.matched-a.matched||a.minutes-b.minutes);
+    $('recipeCount').textContent=`${matches.length} ${matches.length===1?'match':'matches'}`;
+    if(!available.length){$('recipeResults').innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🧺</div><h3>Your kitchen list is empty</h3><p>Select a few ingredients above to get recipe ideas. Your list is yours to change every day.</p></div>';return;}
+    if(!matches.length){$('recipeResults').innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔎</div><h3>No close recipe match yet</h3><p>Try adding another core ingredient, such as eggs, oats, chickpeas, rice, pasta or tomato. You can also add a custom ingredient above.</p></div>';return;}
+    $('recipeResults').innerHTML=matches.slice(0,10).map(r=>`<div class="recipe"><div class="recipe-art">${r.icon}</div><div class="recipe-copy"><h3>${r.name}</h3><p>${r.benefit}</p><div class="recipe-meta"><span>◷ ${r.minutes} min</span><span>${r.matched}/${r.core.length} key ingredients</span></div></div><button class="btn btn-secondary btn-small" data-recipe="${r.id}">View</button></div>`).join('');
+  }
+  $('ingredientGroups').addEventListener('click',e=>{const b=e.target.closest('[data-ingredient]');if(!b)return;const item=b.dataset.ingredient;state.day.pantry=state.day.pantry.includes(item)?state.day.pantry.filter(x=>x!==item):[...state.day.pantry,item];save();renderFood();});
+  $('customIngredientForm').addEventListener('submit',e=>{e.preventDefault();const v=$('customIngredient').value.trim();if(!v)return;if(!state.day.custom.some(x=>x.toLowerCase()===v.toLowerCase()))state.day.custom.push(v);$('customIngredient').value='';save();renderFood();});
+  $('customChips').addEventListener('click',e=>{const b=e.target.closest('[data-custom-remove]');if(!b)return;state.day.custom=state.day.custom.filter(x=>x!==b.dataset.customRemove);save();renderFood();});
+  $('clearPantryBtn').addEventListener('click',()=>{state.day.pantry=[];state.day.custom=[];save();renderFood();toast('Today’s kitchen list cleared.');});
+  $('recipeResults').addEventListener('click',e=>{const b=e.target.closest('[data-recipe]');if(!b)return;const r=recipes.find(x=>x.id===b.dataset.recipe);if(!r)return;openRecipe(r);});
+  function openRecipe(r){const content=$('modalContent');content.innerHTML=`<div style="font-size:36px;margin-bottom:10px">${r.icon}</div><h2 id="modalTitle">${r.name}</h2><p>${r.category} · about ${r.minutes} minutes</p><p>${r.benefit}</p><h3>What you need</h3><ul>${r.items.map(x=>`<li>${safeText(x)}</li>`).join('')}</ul><h3>How to make it</h3><ol>${r.steps.map(x=>`<li>${safeText(x)}</li>`).join('')}</ol><div class="note-card" style="margin:14px 0 0"><div class="note-icon">✦</div><p>${safeText(r.tip)}</p></div>`;$('modalBackdrop').classList.add('open');}
+  $('closeModal').addEventListener('click',()=>$('modalBackdrop').classList.remove('open'));$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modalBackdrop').classList.remove('open');});
+
+  function renderHair(){
+    $('hairTexture').value=state.settings.hairTexture||'wavy';$('scalpType').value=state.settings.scalpType||'normal';
+    const texture=state.settings.hairTexture||'wavy',scalp=state.settings.scalpType||'normal';
+    const textureText={straight:'Straight hair can show oil sooner. Brush gently and avoid pulling from the roots.',wavy:'Wavy hair often does well with gentle detangling and a light conditioner through the lengths.',curly:'Curly hair usually benefits from detangling when damp with conditioner and using fingers or a wide-tooth comb.',coily:'Tightly curled hair often benefits from slow, section-by-section detangling while damp and well-conditioned.'}[texture];
+    const scalpText={normal:'Wash when your scalp feels ready; there is no single schedule that suits everyone.',oily:'You may prefer washing a little more often when your roots feel oily. Use a gentle shampoo on the scalp.',dry:'Avoid very hot water and harsh scrubbing. Condition the lengths and notice how your scalp feels.',sensitive:'Choose a gentle, fragrance-light product if possible. Stop using anything that causes irritation.'}[scalp];
+    const steps=[['Daily detangle',textureText],['Cleanse when needed',scalpText],['Condition the lengths','Use conditioner mainly through the mid-lengths and ends. Rinse well; adjust the amount to how your hair feels.'],['Dry gently','Press with a soft towel or T-shirt instead of rubbing hard. Keep heat low and use it less often.'],['Protect your hair','Avoid tight styles that pull. A loose style for sleep can reduce tangling.']];
+    $('hairRoutine').innerHTML=steps.map((s,i)=>`<div class="hair-step"><div class="step-num">0${i+1}</div><div><strong>${s[0]}</strong><p>${s[1]}</p></div></div>`).join('');
+    $('washDays').innerHTML=days.map((d,i)=>`<button class="day-toggle ${state.settings.washDays.includes(i)?'on':''}" data-washday="${i}">${d}</button>`).join('');
+  }
+  $('hairTexture').addEventListener('change',e=>{state.settings.hairTexture=e.target.value;save();renderHair();});$('scalpType').addEventListener('change',e=>{state.settings.scalpType=e.target.value;save();renderHair();});
+  $('washDays').addEventListener('click',e=>{const b=e.target.closest('[data-washday]');if(!b)return;const i=Number(b.dataset.washday);state.settings.washDays=state.settings.washDays.includes(i)?state.settings.washDays.filter(x=>x!==i):[...state.settings.washDays,i].sort();save();renderHair();});
+  $('saveHairBtn').addEventListener('click',()=>toast('Hair routine saved.'));
+
+  function renderSettings(){
+    $('waterToggle').checked=state.settings.water;$('mealToggle').checked=state.settings.meals;$('windToggle').checked=state.settings.winddown;$('waterInterval').value=String(state.settings.interval);
+    $('avoidChips').innerHTML=state.settings.avoid.map(x=>`<button class="chip selected" data-avoid-remove="${safeText(x)}">${safeText(x)} ×</button>`).join('');
+    updateNotificationStatus();
+  }
+  $('waterToggle').addEventListener('change',e=>{state.settings.water=e.target.checked;save();renderToday();scheduleNotifications();});$('mealToggle').addEventListener('change',e=>{state.settings.meals=e.target.checked;save();renderToday();scheduleNotifications();});$('windToggle').addEventListener('change',e=>{state.settings.winddown=e.target.checked;save();renderToday();scheduleNotifications();});$('waterInterval').addEventListener('change',e=>{state.settings.interval=Number(e.target.value)||2.5;save();renderToday();scheduleNotifications();});
+  $('avoidForm').addEventListener('submit',e=>{e.preventDefault();const v=$('avoidInput').value.trim();if(!v)return;if(!state.settings.avoid.some(x=>x.toLowerCase()===v.toLowerCase()))state.settings.avoid.push(v);$('avoidInput').value='';save();renderSettings();renderFood();});
+  $('avoidChips').addEventListener('click',e=>{const b=e.target.closest('[data-avoid-remove]');if(!b)return;state.settings.avoid=state.settings.avoid.filter(x=>x!==b.dataset.avoidRemove);save();renderSettings();renderFood();});
+  $('resetTodayBtn').addEventListener('click',()=>{if(!confirm('Reset today’s wake-up time, checklist and kitchen list? Hair and reminder preferences will stay.'))return;state.day={date:baghdadParts(),wakeAt:null,wakeTime:'',pantry:[],custom:[],done:{}};save();renderAll();scheduleNotifications();toast('Today has been reset.');});
+
+  function getNotificationPermission(){return ('Notification' in window)?Notification.permission:'unsupported';}
+  function updateNotificationStatus(){const p=getNotificationPermission();const ok=p==='granted';$('notifDot').classList.toggle('ok',ok);$('notifStatus').textContent=ok?'Notifications allowed':p==='denied'?'Notifications blocked':p==='unsupported'?'Notifications unavailable here':'Notifications not enabled';$('notifHelp').textContent=p==='unsupported'?'This browser does not support web notifications. The in-app timeline still works.':p==='denied'?'Notifications are blocked in browser settings. You can still use the in-app timeline.':'Allow notifications to receive prompts while Daywell is open. On iPhone or iPad, add this site to your Home Screen first, then enable notifications from there.';}
+  async function showNotification(title,body,tag){
+    if(getNotificationPermission()!=='granted')return false;
+    const options={body,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',tag:tag||'daywell',renotify:false};
+    try{if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options);}else if(!('serviceWorker' in navigator)){new Notification(title,options);}else{new Notification(title,options);}return true;}catch(e){return false;}
+  }
+  $('enableNotifications').addEventListener('click',async()=>{
+    if(!('Notification' in window)){toast('This browser does not support notifications.');return;}
+    if(!window.isSecureContext || location.protocol==='file:'){toast('Notifications need the app to be hosted on a secure HTTPS website.');return;}
+    try{const p=await Notification.requestPermission();updateNotificationStatus();if(p==='granted'){await showNotification('Daywell is ready','Your routine reminders are enabled.','daywell-test');scheduleNotifications();toast('Notifications enabled.');}else toast('Permission was not granted.');}catch(e){toast('Could not enable notifications here.');}
+  });
+  $('testNotification').addEventListener('click',async()=>{const ok=await showNotification('Daywell test','Your notification permission is working.','daywell-test');if(ok)toast('Test notification sent.');else toast('Enable notifications first, and use the installed app on iOS.');});
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+  function scheduleNotifications(){
+    clearTimers();if(getNotificationPermission()!=='granted'||!state.day.wakeAt)return;
+    const now=Date.now();const plan=getPlan();
+    plan.forEach(item=>{
+      const selected=(item.type==='water'&&state.settings.water)||(item.type==='meal'&&state.settings.meals)||(item.type==='winddown'&&state.settings.winddown);
+      const firedKey=`${state.day.date}:${item.id}`;if(!selected||item.at<=now||state.day.done[item.id]||getFired().includes(firedKey))return;
+      const delay=item.at-now;if(delay>2140000000)return;
+      const timer=setTimeout(async()=>{if(state.day.date!==baghdadParts())return;const fired=getFired();if(fired.includes(firedKey))return;fired.push(firedKey);saveFired(fired.slice(-30));await showNotification(item.title,item.desc,`daywell-${firedKey}`);},delay);
+      timers.push(timer);
+    });
+  }
+  function getFired(){try{return JSON.parse(localStorage.getItem(`${STORE}-fired`))||[];}catch{return[];}}
+  function saveFired(arr){try{localStorage.setItem(`${STORE}-fired`,JSON.stringify(arr));}catch{}}
+  async function registerWorker(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{swRegistration=await navigator.serviceWorker.register('./sw.js');}catch(e){swRegistration=null;}}
+
+  function renderAll(){renderToday();renderFood();renderHair();renderSettings();}
+  renderAll();registerWorker().then(()=>scheduleNotifications());
+  // Keep the Baghdad date and greeting fresh when the page stays open overnight.
+  setInterval(()=>{const key=baghdadParts();if(state.day.date!==key){state.day={date:key,wakeAt:null,wakeTime:'',pantry:[],custom:[],done:{}};save();clearTimers();renderAll();toast('A new day has started. Set today’s wake-up time.');}else{const nowTime=baghdadTime();if(document.activeElement!==$('wakeInput')&&!state.day.wakeAt)$('wakeInput').value=nowTime;}},60000);
+})();
+</script>
+</body>
+</html>
